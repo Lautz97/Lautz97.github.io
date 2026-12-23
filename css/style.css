@@ -121,10 +121,58 @@ p {
     font-size: 125%;
 }
 
+/* command buttons, always at hand at the bottom of the screen */
+body {
+    padding-bottom: 80px;
+}
+
+#shortcuts {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 5;
+    display: flex;
+    gap: 8px;
+    padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
+    background: #211D1B;
+    border-top: 1px solid #519975;
+}
+
+#shortcuts button {
+    min-height: 44px;
+    padding: 0 10px;
+    font: inherit;
+    font-size: 14px;
+    color: #73ABAD;
+    background: none;
+    border: 1px solid #519975;
+    border-radius: 0;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+#shortcuts button:hover,
+#shortcuts button:focus-visible {
+    color: #211830;
+    background: #73ABAD;
+    outline: 0;
+}
+
 /* Small screens: wrap long lines instead of clipping them and scale the banner to fit */
 @media (max-width: 600px) {
     body {
-        padding: 12px 16px;
+        padding: 12px 16px 80px;
+    }
+
+    #shortcuts {
+        gap: 6px;
+        justify-content: space-between;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    #shortcuts button {
+        padding: 0 7px;
+        font-size: 13px;
     }
 
     p {
@@ -174,12 +222,53 @@ p {
     text-shadow: 0 0 5px #73ABAD;
 }
 
+span.command {
+    cursor: pointer;
+}
+
+/* the call to action wears the purple of the Protocol Breach logo, lightened to read on the dark page */
+.cta {
+    color: #c98bf0;
+}
+
+/* first column of the social profiles */
+.network {
+    display: inline-block;
+    width: 12ch;
+    color: #73ABAD;
+}
+
+a:hover .network {
+    color: inherit;
+}
+
 /* icons sit on the text line, same size everywhere */
 #terminal img {
     height: 1.4em;
     width: auto;
     vertical-align: middle;
     margin-right: 0.5em;
+}
+
+/* the ratios keep the space while the files load, so the page scrolls to the right place */
+#terminal .clip,
+#terminal .shot {
+    display: block;
+    box-sizing: border-box;
+    height: auto;
+    border: 1px solid #519975;
+}
+
+#terminal .clip {
+    width: min(480px, 100%);
+    margin: 10px 0;
+    aspect-ratio: 720 / 406;
+}
+
+#terminal .shot {
+    width: min(760px, 100%);
+    margin: 0 0 6px;
+    aspect-ratio: 1100 / 618;
 }
 
 .headline {
