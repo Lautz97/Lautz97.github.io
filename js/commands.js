@@ -22,8 +22,8 @@ const protocolBreachItch = 'https://lautz97.itch.io/protocol-breach'
 // the switch for the demo launch: set it to true once the demo is live on itch.io
 const demoOut = false
 
-const demoHeadline = demoOut ? "PROTOCOL BREACH: THE DEMO IS OUT" : "PROTOCOL BREACH: DEMO OUT JANUARY 1"
-const demoStatus = demoOut ? "demo out now, full game in development" : "in development, demo out January 1, 2027"
+const demoHeadline = demoOut ? "PROTOCOL BREACH: THE DEMO IS OUT" : "PROTOCOL BREACH: DEMO COMING SOON"
+const demoStatus = demoOut ? "demo out now, full game in development" : "in development, demo coming soon"
 const demoLink = `<span class="margin"><a class="cta" href='${protocolBreachItch}' target="_blank" rel="noopener noreferrer">${itchIcon}${demoOut ? "Get the demo on itch.io" : "Follow it on itch.io so you don't miss it"}</a></span>`
 
 // silent looping clip; with reduced motion it stays still until the visitor presses play
