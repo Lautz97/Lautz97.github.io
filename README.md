@@ -18,10 +18,14 @@ python3 -m http.server
 | `js/main.js` | Input handling, history and command dispatch |
 | `js/utils.js` | Helpers that print lines to the terminal |
 | `js/caret.js` | Mirrors the hidden textarea into the visible prompt |
-| `img/` | Self-hosted icons (itch.io logo from Simple Icons, CC0) |
+| `img/` | Self-hosted icons (itch.io logo from Simple Icons, CC0), pictures and clip of Protocol Breach, `preview.png` for shared links |
 | `tetriwall/` | Privacy policy and terms of service for Tetriwall (no longer linked) |
 
 A command is an entry of `commandsEnum` with a `cmd` function. The first word typed picks the command and the remaining words are passed to `cmd` as an array of arguments. Entries with `listable: true` and a `description` appear in `help`; Tab completes those and the ones marked `completable: true`. Anything else is a hidden command (the easter eggs live at the end of the file).
+
+When the Protocol Breach demo goes live, set `demoOut` to `true` at the top of `js/commands.js`: the home page, the status and the itch.io link switch to the launch text.
+
+The buttons at the bottom of the page are in `index.html` (`#shortcuts`) and run a command by name.
 
 The projects in progress are listed by command name in `activeprojects.names`.
 
