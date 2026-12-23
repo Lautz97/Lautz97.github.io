@@ -18,7 +18,27 @@ const mailingListIcon = '<img src="https://img.icons8.com/doodle/50/null/newslet
 const itchIcon = '<img src="img/itchio.svg" alt=""/>'
 
 const protocolBreachItch = 'https://lautz97.itch.io/protocol-breach'
-const protocolBreachBeta = `${email}?subject=${encodeURIComponent("Protocol Breach closed beta")}`
+
+// the switch for the demo launch: set it to true once the demo is live on itch.io
+const demoOut = false
+
+const demoHeadline = demoOut ? "PROTOCOL BREACH: THE DEMO IS OUT" : "PROTOCOL BREACH: DEMO OUT JANUARY 1"
+const demoStatus = demoOut ? "demo out now, full game in development" : "in development, demo out January 1, 2027"
+const demoLink = `<span class="margin"><a class="cta" href='${protocolBreachItch}' target="_blank" rel="noopener noreferrer">${itchIcon}${demoOut ? "Get the demo on itch.io" : "Follow it on itch.io so you don't miss it"}</a></span>`
+
+// silent looping clip; with reduced motion it stays still until the visitor presses play
+const clipPlayback = matchMedia("(prefers-reduced-motion: reduce)").matches ? "controls" : "autoplay"
+const protocolBreachClip = `<video class="clip" ${clipPlayback} muted loop playsinline poster="img/ghost.jpg" src="img/ghost.mp4" aria-label="A ghost moves along the cables of a corporate network"></video>`
+
+// a picture of the game with its caption
+function shot(file, caption) {
+    return [`<img class="shot" src="img/${file}" alt=""/>`, `<span class="color2">${caption}</span>`, "<br>"]
+}
+
+// a social profile: network name and handle in two columns
+function networkLink(network, handle, url) {
+    return `<span class="margin"><a href="${url}" target="_blank" rel="noopener noreferrer"><span class="network">${network}</span>${handle}</a></span>`
+}
 
 // a titled block of lines, omitted entirely when there is nothing to list
 function section(title, lines) {
@@ -40,7 +60,7 @@ const commandsEnum = {
 
             Object.keys(commandsEnum).sort().forEach(k => {
                 if (commandsEnum[k].listable) {
-                    let name = k.padEnd(12)
+                    let name = k.padEnd(16)
                     let desc = commandsEnum[k].description
                     message.push(`<span><pre class="help-row"><span class="command">${name}</span>${desc}</pre></span>`)
                 }
@@ -48,6 +68,7 @@ const commandsEnum = {
 
             message.push("<br>")
             message.push(`<span class="creditsText">Tip: press Tab to autocomplete a command, arrows to browse the history.</span>`)
+            message.push(`<a href="https://icons8.it/" class="creditsText colorlink">Icons by Icons8.</a>`)
             message.push("<br>")
             loopLines(message, "color2 margin", 80);
         },
@@ -147,8 +168,7 @@ const commandsEnum = {
                 '<span class="ascii">     \\ \\_______\\ \\__\\ \\__\\ \\_______\\   \\ \\__\\ |\\________\\      </span>',
                 '<span class="ascii">      \\|_______|\\|__|\\|__|\\|_______|    \\|__|  \\|_______|              </span>',
                 '<span class="ascii">                                                                             </span>',
-                "<span class=\"color2\">For a list of available commands, ask for </span> <span class=\"command\">help</span><span class=\"color2\">.</span>",
-                "<a href=\"https://icons8.it/\" class=\"creditsText colorlink\" >Icons by Icons8.</a>",
+                `<span class="color2">Hi, I'm Lautz97, a solo dev from Italy. Type a command, or tap one below.</span>`,
                 "<br>",
                 ...commandsEnum.protocolbreachnews.textArray(),
                 "<br/>",
@@ -187,6 +207,17 @@ const commandsEnum = {
         listable: true,
         textArray: () => [
             "<br>",
+            `<span class="colorlink">Follow the game</span>`,
+            networkLink("Instagram", "@protocolbreachgame", "https://www.instagram.com/protocolbreachgame/"),
+            networkLink("Threads", "@protocolbreachgame", "https://www.threads.com/@protocolbreachgame"),
+            networkLink("Facebook", "Protocol Breach", "https://www.facebook.com/profile.php?id=61597788335578"),
+            networkLink("itch.io", "protocol-breach", protocolBreachItch),
+            "<br>",
+            `<span class="colorlink">Follow me</span>`,
+            networkLink("Bluesky", "@lautz97", "https://bsky.app/profile/lautz97.bsky.social"),
+            networkLink("Ko-fi", "lautz97", kofi),
+            "<br>",
+            `<span class="colorlink">Contact me</span>`,
             `<span class="color2 margin"><a href='${email}' target="_blank" rel="noopener noreferrer">${emailIcon}Send me an email</a></span>`,
             `<span class="color2 margin"><a href='${telegram}' target="_blank" rel="noopener noreferrer">${telegramIcon}Reach me on Telegram</a></span>`,
             `<span class="color2 margin"><a href='${mailingListForm}' target="_blank" rel="noopener noreferrer">${mailingListIcon}or send me your mail address to receive updates on my projects.</a></span>`,
@@ -242,11 +273,10 @@ const commandsEnum = {
             loopLines([...commandsEnum.protocolbreachnews.textArray()], "", 90)
         },
         textArray: () => [
-            `<span class="headline">PROTOCOL BREACH IS IN CLOSED BETA!</span>`,
-            `<span class="color2 margin"><a href='${protocolBreachBeta}' target="_blank" rel="noopener noreferrer">${emailIcon}Send me an email to join</a></span>`,
-            `<span class="color2 margin"><a href='${protocolBreachItch}' target="_blank" rel="noopener noreferrer">${itchIcon}Follow it on itch.io</a></span>`,
-            "<br>",
-            `<span class="color2">Type </span><span class="command">protocolbreach</span><span class="color2"> to know more.</span>`,
+            `<span class="headline">${demoHeadline}</span>`,
+            `<span class="color2">A silent cyber heist inside a corporate network.</span>`,
+            protocolBreachClip,
+            demoLink,
         ],
         listable: false
     },
@@ -280,25 +310,42 @@ const commandsEnum = {
     },
 
     protocolbreach: {
-        completable: true,
+        description: "The game I'm making: a silent cyber heist.",
         cmd: function () {
             loopLines([...commandsEnum.protocolbreach.textArray(), "<br>"], "", 90)
         },
-        summary: `<span class="margin"><span class="command">protocolbreach</span> <span class="color2">- cyberpunk tactical infiltration roguelite</span></span>`,
+        summary: `<span class="margin"><span class="command">protocolbreach</span> <span class="color2">- a silent cyber heist inside a corporate network</span></span>`,
         textArray: () => [
             "<br>",
             `<span class="colorlink">Protocol Breach</span>`,
-            `<span class="color2 margin">Real-time cyberpunk infiltration roguelite.</span>`,
-            `<span class="color2 margin">Jack into a corporate network, breach its nodes and complete the contract before the trace finds you.</span>`,
+            `<span class="color2 margin">A silent cyber heist inside a corporate network.</span>`,
+            `<span class="color2 margin">Tactical, real-time, roguelite.</span>`,
             "<br>",
-            `<span class="margin"><span class="color2">Status:  </span>${progressBar(50)} in development, closed beta running</span>`,
-            `<span class="margin"><span class="color2">Tech:    </span>Godot 4.6, GDScript</span>`,
-            `<span class="margin"><span class="color2">Updated: </span>2026-10-24</span>`,
+            `<span class="color2 margin">Explore the network, take only what you need, and vanish without a trace.</span>`,
+            `<span class="color2 margin">Every move leaves a trace. Sentinels patrol the cables.</span>`,
+            `<span class="color2 margin">Your way out is the chain of shells you built on the way in.</span>`,
             "<br>",
-            `<span class="color2 margin"><a href='${protocolBreachBeta}' target="_blank" rel="noopener noreferrer">${emailIcon}Want to join the closed beta? Send me an email</a></span>`,
-            `<span class="color2 margin"><a href='${protocolBreachItch}' target="_blank" rel="noopener noreferrer">${itchIcon}Follow it on itch.io</a></span>`,
+            `<span class="margin"><span class="color2">Status: </span>${demoStatus}</span>`,
+            `<span class="margin"><span class="color2">Made by: </span>Lautz97, with Godot</span>`,
+            "<br>",
+            demoLink,
+            `<span class="margin"><span class="color2">See it: </span><span class="command">gallery</span></span>`,
         ],
-        listable: false
+        listable: true
+    },
+
+    gallery: {
+        description: "Pictures from Protocol Breach.",
+        cmd: function () {
+            loopLines(["<br>", ...commandsEnum.gallery.textArray()], "", 90)
+        },
+        textArray: () => [
+            ...shot("network.jpg", "Every contract, a different corporate network"),
+            ...shot("breach.jpg", "Breaching a shell, against the clock"),
+            ...shot("sentinel.jpg", "A sentinel guards the way. Go around it."),
+            ...shot("jackout.jpg", "Out, with the trace at 44%"),
+        ],
+        listable: true
     },
 
     activeprojects: {

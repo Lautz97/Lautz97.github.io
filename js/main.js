@@ -16,7 +16,8 @@ setTimeout(function () {
 
 window.addEventListener("keyup", enterKey);
 textarea.addEventListener("keydown", function (e) {
-    if (e.key === "Tab") {
+    // on an empty prompt Tab moves on to the command buttons, as usual in a page
+    if (e.key === "Tab" && textarea.value.trim() !== "") {
         e.preventDefault();
         autocomplete();
     }
@@ -34,7 +35,7 @@ function enterKey(e) {
     if (e.key === "Escape") {
         document.location.reload();
     }
-    if (e.key === "Enter") {
+    if (e.key === "Enter" && e.target.tagName !== "BUTTON") {
         SendCommand();
     }
     if (e.key === "ArrowUp" && git != 0) {
@@ -62,7 +63,11 @@ function SendCommand() {
 function clickCommand(cmd) {
     setInput(cmd);
     SendCommand();
-    textarea.focus();
+    // on touch screens focusing the prompt would open the keyboard over the answer;
+    // a button pressed from the keyboard keeps its focus
+    if (!matchMedia("(pointer: coarse)").matches && !document.activeElement.matches("button:focus-visible")) {
+        textarea.focus();
+    }
 }
 
 // the first word picks the command, the rest is passed to it as arguments
