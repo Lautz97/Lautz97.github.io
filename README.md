@@ -19,6 +19,7 @@ python3 -m http.server
 | `js/utils.js` | Helpers that print lines to the terminal |
 | `js/caret.js` | Mirrors the hidden textarea into the visible prompt |
 | `img/` | Self-hosted icons (itch.io logo from Simple Icons, CC0), pictures and clip of Protocol Breach, `preview.png` for shared links |
+| `manual/` | Player's manual of the demo, English and Italian; the version in the file names is `manualVersion` in `js/commands.js` |
 | `tetriwall/` | Privacy policy and terms of service for Tetriwall (no longer linked) |
 
 A command is an entry of `commandsEnum` with a `cmd` function. The first word typed picks the command and the remaining words are passed to `cmd` as an array of arguments. Entries with `listable: true` and a `description` appear in `help`; Tab completes those and the ones marked `completable: true`. Anything else is a hidden command (the easter eggs live at the end of the file).
