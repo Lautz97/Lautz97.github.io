@@ -20,11 +20,16 @@ const itchIcon = '<img src="img/itchio.svg" alt=""/>'
 const protocolBreachItch = 'https://lautz97.itch.io/protocol-breach'
 
 // the switch for the demo launch: set it to true once the demo is live on itch.io
-const demoOut = false
+const demoOut = true
 
 const demoHeadline = demoOut ? "PROTOCOL BREACH: THE DEMO IS OUT" : "PROTOCOL BREACH: DEMO COMING SOON"
 const demoStatus = demoOut ? "demo out now, full game in development" : "in development, demo coming soon"
 const demoLink = `<span class="margin"><a class="cta" href='${protocolBreachItch}' target="_blank" rel="noopener noreferrer">${itchIcon}${demoOut ? "Get the demo on itch.io" : "Follow it on itch.io so you don't miss it"}</a></span>`
+
+// the player's manual of the demo, one PDF per language; listed only once the demo is out
+const manualVersion = "0.15.0"
+const manualPdf = (language, code) => `<a class="colorlink" href="manual/Protocol_Breach_Manual_v${manualVersion}_${code}.pdf" target="_blank" rel="noopener noreferrer">${language}</a>`
+const manualLines = demoOut ? [`<span class="margin"><span class="color2">Manual (PDF, v${manualVersion}): </span>${manualPdf("English", "EN")}<span class="color2"> / </span>${manualPdf("Italiano", "IT")}</span>`] : []
 
 // silent looping clip; with reduced motion it stays still until the visitor presses play
 const clipPlayback = matchMedia("(prefers-reduced-motion: reduce)").matches ? "controls" : "autoplay"
@@ -277,6 +282,7 @@ const commandsEnum = {
             `<span class="color2">A silent cyber heist inside a corporate network.</span>`,
             protocolBreachClip,
             demoLink,
+            ...manualLines,
         ],
         listable: false
     },
@@ -322,13 +328,14 @@ const commandsEnum = {
             `<span class="color2 margin">Tactical, real-time, roguelite.</span>`,
             "<br>",
             `<span class="color2 margin">Explore the network, take only what you need, and vanish without a trace.</span>`,
-            `<span class="color2 margin">Every move leaves a trace. Sentinels patrol the cables.</span>`,
+            `<span class="color2 margin">Every move leaves a trace. Sentries patrol the cables.</span>`,
             `<span class="color2 margin">Your way out is the chain of shells you built on the way in.</span>`,
             "<br>",
             `<span class="margin"><span class="color2">Status: </span>${demoStatus}</span>`,
             `<span class="margin"><span class="color2">Made by: </span>Lautz97, with Godot</span>`,
             "<br>",
             demoLink,
+            ...manualLines,
             `<span class="margin"><span class="color2">See it: </span><span class="command">gallery</span></span>`,
         ],
         listable: true
@@ -342,7 +349,7 @@ const commandsEnum = {
         textArray: () => [
             ...shot("network.jpg", "Every contract, a different corporate network"),
             ...shot("breach.jpg", "Breaching a shell, against the clock"),
-            ...shot("sentinel.jpg", "A sentinel guards the way. Go around it."),
+            ...shot("sentinel.jpg", "A sentry guards the way. Go around it."),
             ...shot("jackout.jpg", "Out, with the trace at 44%"),
         ],
         listable: true
